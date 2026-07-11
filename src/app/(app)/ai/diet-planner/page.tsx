@@ -34,7 +34,7 @@ export default function DietPlannerPage() {
         body: JSON.stringify({ goal, calories, restrictions: [] })
       });
       const data = await res.json();
-      if (data.plan) setPlan(data.plan);
+      if (data?.data?.plan) setPlan(data.data.plan);
     } catch (error) {
       console.error(error);
     }

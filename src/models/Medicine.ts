@@ -13,20 +13,24 @@ export interface IMedicine extends Document {
   isActive:      boolean;
   notes?:        string;
   createdAt:     Date;
+  updatedAt:     Date;
 }
 
 const MedicineSchema = new Schema<IMedicine>({
-  name:         { type: String, required: true },
-  genericName:  { type: String },
-  category:     { type: String, required: true },
-  dosage:       { type: String, required: true },
-  frequency:    { type: String, required: true },
-  prescribedBy: { type: String, required: true },
-  patientId:    { type: String, required: true },
+  name:         { type: String, required: true, trim: true },
+  genericName:  { type: String, trim: true },
+  category:     { type: String, required: true, trim: true },
+  dosage:       { type: String, required: true, trim: true },
+  frequency:    { type: String, required: true, trim: true },
+  prescribedBy: { type: String, required: true, trim: true },
+  patientId:    { type: String, required: true, index: true },
   startDate:    { type: Date, required: true },
   endDate:      { type: Date },
-  isActive:     { type: Boolean, default: true },
-  notes:        { type: String },
+  isActive:     { type: Boolean, default: true, index: true },
+  notes:        { type: String, trim: true },
 }, { timestamps: true });
+
+MedicineSchema.index({ patientId: 1, startDate: -1 });
+MedicineSchema.index({ patientId: 1, isActive: 1 });
 
 export const Medicine = mongoose.models.Medicine || mongoose.model<IMedicine>("Medicine", MedicineSchema);

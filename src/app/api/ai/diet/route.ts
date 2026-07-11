@@ -1,34 +1,82 @@
-import { NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+export const runtime = 'nodejs';
+
+import { ApiError, jsonResponse, withApiHandler } from '@/lib/api';
+import { dietSchema } from '@/lib/validators';
+import { rateLimit } from '@/lib/rateLimiter';
+import { generateDietPlan } from '@/services/ai/client';
+import { getRequestKey, requireCurrentUser } from '@/lib/server';
+import { AIInteraction } from '@/models/AIInteraction';
+import { isLocalUserId } from '@/lib/localAuth';
+
+export async function GET() {
+  return withApiHandler(async () => {
+    const user = await requireCurrentUser();
+    if (isLocalUserId(user._id.toString())) {
+      return jsonResponse({ interactions: [] });
+    }
+
+    const interactions = await AIInteraction.find({ userId: user._id.toString(), type: 'diet' })
+      .sort({ createdAt: -1 })
+      .limit(25)
+      .lean()
+      .exec();
+
+    return jsonResponse({
+      interactions: interactions.map((interaction) => ({
+        id: interaction._id.toString(),
+        input: interaction.input,
+        output: interaction.output,
+        status: interaction.status,
+        createdAt: interaction.createdAt.toISOString(),
+      })),
+    });
+  }, 'AI diet history fetch failed');
+}
 
 export async function POST(req: Request) {
-  const session = await auth();
-  if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const { goal, calories, restrictions } = await req.json();
-  await new Promise(r => setTimeout(r, 1200));
+  return withApiHandler(async () => {
+    const user = await requireCurrentUser();
 
-  const isWeightLoss = goal === "weight_loss";
-  const isMuscle = goal === "muscle_gain";
-  const kcal = parseInt(calories) || (isWeightLoss ? 1600 : isMuscle ? 2800 : 2000);
+    const key = getRequestKey(req, user._id.toString());
+    const limiter = await rateLimit(key);
+    if (!limiter.allowed) {
+      throw new ApiError(`Rate limit exceeded. Try again in ${limiter.retryAfter ?? 60} seconds.`, 429, 'RATE_LIMITED');
+    }
 
-  const plan = {
-    goal,
-    totalCalories: kcal,
-    macros: {
-      protein: { grams: Math.round(kcal * (isMuscle ? 0.35 : 0.25) / 4), percentage: isMuscle ? 35 : 25 },
-      carbs: { grams: Math.round(kcal * (isWeightLoss ? 0.35 : 0.45) / 4), percentage: isWeightLoss ? 35 : 45 },
-      fats: { grams: Math.round(kcal * 0.30 / 9), percentage: 30 },
-    },
-    meals: {
-      breakfast: { name: "Power Breakfast", items: ["Oatmeal with berries (1 cup)", "Boiled eggs (2)", "Black coffee or green tea"], calories: Math.round(kcal * 0.25) },
-      lunch: { name: "Balanced Lunch", items: ["Grilled chicken breast (150g)", "Brown rice (1 cup)", "Mixed salad", "Lemon dressing"], calories: Math.round(kcal * 0.35) },
-      snack: { name: "Healthy Snack", items: ["Greek yogurt (200g)", "Mixed nuts (30g)", "Seasonal fruit"], calories: Math.round(kcal * 0.15) },
-      dinner: { name: "Light Dinner", items: ["Grilled salmon or paneer (150g)", "Steamed vegetables", "Quinoa or roti (2)"], calories: Math.round(kcal * 0.25) },
-    },
-    hydration: "Drink 8-10 glasses of water daily. Add lemon or mint for variety.",
-    tips: ["Eat every 3-4 hours to maintain blood sugar", "Avoid processed foods and refined sugar", "Include fibre-rich foods in every meal"],
-    notes: restrictions?.length ? `Dietary restrictions considered: ${restrictions.join(", ")}` : "No dietary restrictions applied.",
-  };
+    const body = await req.json();
+    const input = dietSchema.parse(body);
 
-  return NextResponse.json({ plan });
+    try {
+      const dietResponse = await generateDietPlan({ ...input, userId: user._id.toString() });
+      if (!isLocalUserId(user._id.toString())) {
+        try {
+          await AIInteraction.create({
+            userId: user._id.toString(),
+            type: 'diet',
+            status: 'completed',
+            input,
+            output: dietResponse,
+          });
+        } catch {
+          // Response delivery should not fail because analytics persistence failed.
+        }
+      }
+      return jsonResponse(dietResponse);
+    } catch (error) {
+      if (!isLocalUserId(user._id.toString())) {
+        try {
+          await AIInteraction.create({
+            userId: user._id.toString(),
+            type: 'diet',
+            status: 'failed',
+            input,
+            errorMessage: error instanceof Error ? error.message : 'Unknown AI provider error',
+          });
+        } catch {
+          // Preserve the original AI error.
+        }
+      }
+      throw error;
+    }
+  }, 'AI diet planner request failed');
 }

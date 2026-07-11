@@ -1,10 +1,12 @@
 import mongoose from "mongoose";
 
-const MONGODB_URI = process.env.MONGODB_URI!;
+const MONGODB_URI = process.env.MONGODB_URI;
 
 if (!MONGODB_URI) {
   throw new Error("Please define the MONGODB_URI environment variable in .env.local");
 }
+
+const mongoUri = MONGODB_URI;
 
 interface MongooseCache {
   conn: typeof mongoose | null;
@@ -19,10 +21,26 @@ const cached: MongooseCache = global.mongooseCache ?? { conn: null, promise: nul
 global.mongooseCache = cached;
 
 export async function connectDB(): Promise<typeof mongoose> {
+  if (
+    process.env.NODE_ENV === 'production' &&
+    (mongoUri.includes('username:password') || mongoUri.includes('cluster0.xxxxx.mongodb.net'))
+  ) {
+    throw new Error('MONGODB_URI is still using a placeholder value');
+  }
+
   if (cached.conn) return cached.conn;
   if (!cached.promise) {
-    cached.promise = mongoose.connect(MONGODB_URI, { bufferCommands: false });
+    cached.promise = mongoose.connect(mongoUri, {
+      bufferCommands: false,
+      maxPoolSize: 10,
+      serverSelectionTimeoutMS: 5_000,
+    });
   }
-  cached.conn = await cached.promise;
+  try {
+    cached.conn = await cached.promise;
+  } catch (error) {
+    cached.promise = null;
+    throw error;
+  }
   return cached.conn;
 }

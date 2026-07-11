@@ -1,0 +1,9 @@
+⚠ Port 3000 is in use by process 14108, using available port 3001 instead.
+⨯ Another next dev server is already running.
+
+- Local:        http://localhost:3000
+- PID:          14108
+- Dir:          C:\Users\kvash\OneDrive\Desktop\Nirogitanman_Healthcare
+- Log:          .next\dev\logs\next-development.log
+
+Run taskkill /PID 14108 /F to stop it.

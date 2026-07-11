@@ -3,53 +3,73 @@
 import Link from 'next/link';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
-  UserIcon, Calendar03Icon, MedicineBottle01Icon,
-  AiBrain01Icon, CheckmarkCircle01Icon, ArrowRight01Icon,
-  SecurityCheckIcon, VideoReplayIcon
+  UserIcon,
+  Calendar03Icon,
+  MedicineBottle01Icon,
+  AiBrain01Icon,
+  CheckmarkCircle01Icon,
+  ArrowRight01Icon,
+  SecurityCheckIcon,
 } from '@hugeicons/core-free-icons';
 
 const features = [
   {
     icon: UserIcon,
     title: 'Doctor Consultations',
-    desc: 'Connect with certified specialists virtually or in-person. Get expert medical advice from the comfort of your home.',
-    color: '#6366F1', bg: '#EEF2FF'
+    desc: 'Connect with certified specialists virtually or in-person and get expert medical advice from anywhere.',
+    color: '#6366F1',
+    bg: '#EEF2FF',
   },
   {
     icon: Calendar03Icon,
     title: 'Smart Scheduling',
-    desc: 'Book, reschedule, or cancel appointments effortlessly. Receive reminders and never miss a consultation.',
-    color: '#0D9488', bg: '#F0FDFA'
+    desc: 'Book and manage appointments with reminders, easy rescheduling, and care continuity.',
+    color: '#0D9488',
+    bg: '#F0FDFA',
   },
   {
     icon: MedicineBottle01Icon,
-    title: 'Medicine Tracker',
-    desc: 'Keep all your prescriptions organized. Track dosage schedules and get refill reminders automatically.',
-    color: '#10B981', bg: '#ECFDF5'
+    title: 'Prescription Management',
+    desc: 'Track your medicines, doses, and refills in one secure dashboard for worry-free treatment adherence.',
+    color: '#10B981',
+    bg: '#ECFDF5',
   },
   {
     icon: AiBrain01Icon,
     title: 'AI Health Assistant',
-    desc: 'Get personalized diet plans and 24/7 AI health guidance. Your intelligent wellness companion, always available.',
-    color: '#F59E0B', bg: '#FFFBEB'
+    desc: 'Receive personalized wellness tips, diet guidance, and symptom insights 24/7 from your digital health companion.',
+    color: '#F59E0B',
+    bg: '#FFFBEB',
   },
 ];
 
 const plans = [
   {
-    name: 'Free', price: '₹0', period: 'forever',
-    features: ['Basic health dashboard', 'AI Health Bot (3 msgs/day)', 'Health articles access', 'Community support'],
-    cta: 'Get Started', highlighted: false, color: '#64748B'
+    name: 'Free',
+    price: '₹0',
+    period: 'forever',
+    features: ['Basic health dashboard', 'AI Health Bot (3 msgs/day)', 'Health articles', 'Community support'],
+    cta: 'Get Started',
+    highlighted: false,
+    color: '#64748B',
   },
   {
-    name: 'Premium', price: '₹499', period: 'per month',
-    features: ['Unlimited consultations', 'Full AI Health Bot access', 'Custom diet plans', 'Medicine tracker', 'Priority support', 'Video consultations'],
-    cta: 'Start Free Trial', highlighted: true, color: '#0D9488'
+    name: 'Premium',
+    price: '₹499',
+    period: 'per month',
+    features: ['Unlimited consultations', 'AI Health Assistant', 'Custom diet plans', 'Prescription tracking', 'Priority support', 'Video visits'],
+    cta: 'Start Free Trial',
+    highlighted: true,
+    color: '#0D9488',
   },
   {
-    name: 'Doctor', price: '₹999', period: 'per month',
-    features: ['Patient management dashboard', 'Consultation scheduling', 'Prescription management', 'Patient health records', 'Analytics dashboard', 'Dedicated support'],
-    cta: 'Join as Doctor', highlighted: false, color: '#6366F1'
+    name: 'Doctor',
+    price: '₹999',
+    period: 'per month',
+    features: ['Patient management', 'Consultation scheduling', 'Prescription tools', 'Patient records', 'Analytics dashboard', 'Dedicated support'],
+    cta: 'Join as Doctor',
+    highlighted: false,
+    color: '#6366F1',
   },
 ];
 
@@ -63,107 +83,326 @@ const stats = [
 export default function HomePage() {
   return (
     <div style={{ fontFamily: 'Inter, sans-serif' }}>
-      {/* Hero */}
-      <section style={{ position: 'relative', overflow: 'hidden', padding: '6rem 1.5rem 5rem', textAlign: 'center', background: 'linear-gradient(135deg, #F0FDFA 0%, #EEF2FF 50%, #F0FDF4 100%)' }}>
-        <div style={{ position: 'absolute', top: '-100px', left: '-100px', width: '400px', height: '400px', background: 'radial-gradient(circle, rgba(13,148,136,0.12) 0%, transparent 70%)', borderRadius: '50%' }} />
-        <div style={{ position: 'absolute', bottom: '-80px', right: '-80px', width: '350px', height: '350px', background: 'radial-gradient(circle, rgba(99,102,241,0.1) 0%, transparent 70%)', borderRadius: '50%' }} />
-        <div style={{ position: 'relative', maxWidth: '800px', margin: '0 auto' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(13,148,136,0.1)', border: '1px solid rgba(13,148,136,0.2)', borderRadius: '99px', padding: '0.35rem 1rem', marginBottom: '1.5rem' }}>
-            <HugeiconsIcon icon={SecurityCheckIcon} size={14} color="#0D9488" strokeWidth={2} />
-            <span style={{ fontSize: '0.8rem', color: '#0D9488', fontWeight: 600 }}>Trusted by 50,000+ patients across India</span>
-          </div>
-          <h1 style={{ fontSize: 'clamp(2.2rem, 5vw, 3.5rem)', fontWeight: 800, color: '#0F172A', lineHeight: 1.15, marginBottom: '1.25rem' }}>
-            Your Complete
-            <span style={{ display: 'block', background: 'linear-gradient(135deg, #0D9488, #6366F1)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
-              Digital Health Partner
+      <section
+        style={{
+          position: 'relative',
+          overflow: 'hidden',
+          padding: '6rem 1.5rem 5rem',
+          background: 'linear-gradient(135deg, #F4FBFA 0%, #E8F4FE 48%, #F8FAFC 100%)',
+        }}
+      >
+        <div
+          style={{
+            position: 'absolute',
+            top: '-90px',
+            left: '-90px',
+            width: '360px',
+            height: '360px',
+            background: 'radial-gradient(circle, rgba(13,148,136,0.12) 0%, transparent 72%)',
+            borderRadius: '50%',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            bottom: '-90px',
+            right: '-90px',
+            width: '420px',
+            height: '420px',
+            background: 'radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 72%)',
+            borderRadius: '50%',
+          }}
+        />
+        <div style={{ position: 'relative', maxWidth: '1080px', margin: '0 auto' }}>
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.65rem',
+              background: 'rgba(13,148,136,0.12)',
+              border: '1px solid rgba(13,148,136,0.25)',
+              borderRadius: '999px',
+              padding: '0.45rem 1rem',
+              marginBottom: '1.5rem',
+            }}
+          >
+            <HugeiconsIcon icon={SecurityCheckIcon} size={16} color='#0D9488' strokeWidth={2} />
+            <span style={{ fontSize: '0.8rem', color: '#0F766E', fontWeight: 700 }}>
+              Trusted by 50,000+ patients across India
             </span>
-          </h1>
-          <p style={{ fontSize: '1.125rem', color: '#64748B', lineHeight: 1.7, marginBottom: '2.5rem', maxWidth: '600px', margin: '0 auto 2.5rem' }}>
-            Book doctor consultations, manage prescriptions, generate AI-powered diet plans, and get 24/7 health guidance — all in one place.
-          </p>
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/auth/signin" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.85rem 2rem', background: 'linear-gradient(135deg, #0D9488, #6366F1)', color: 'white', borderRadius: '12px', textDecoration: 'none', fontWeight: 700, fontSize: '1rem', boxShadow: '0 8px 24px rgba(13,148,136,0.3)' }}>
+          </div>
+
+          <div style={{ textAlign: 'center', marginBottom: '2.25rem' }}>
+            <h1
+              style={{
+                fontSize: 'clamp(2.8rem, 5vw, 4.5rem)',
+                fontWeight: 800,
+                color: '#0F172A',
+                lineHeight: 1.05,
+                marginBottom: '1.25rem',
+              }}
+            >
+              The premium healthcare platform for smarter, safer care.
+            </h1>
+            <p style={{ fontSize: '1.12rem', color: '#475569', lineHeight: 1.9, maxWidth: '720px', margin: '0 auto' }}>
+              Book consultations, manage prescriptions, monitor your wellness, and get AI-powered health guidance from a beautifully designed digital clinic.
+            </p>
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+            <Link
+              href='/auth/signin'
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.8rem',
+                padding: '1rem 2rem',
+                background: 'linear-gradient(135deg, #0D9488, #6366F1)',
+                color: 'white',
+                borderRadius: '14px',
+                textDecoration: 'none',
+                fontWeight: 700,
+                fontSize: '1rem',
+                boxShadow: '0 24px 60px rgba(13,148,136,0.18)',
+              }}
+            >
               Get Started Free
-              <HugeiconsIcon icon={ArrowRight01Icon} size={18} color="white" strokeWidth={2.5} />
+              <HugeiconsIcon icon={ArrowRight01Icon} size={18} color='white' strokeWidth={2.2} />
             </Link>
-            <Link href="/about" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.85rem 2rem', background: 'white', color: '#0F172A', borderRadius: '12px', textDecoration: 'none', fontWeight: 600, fontSize: '1rem', border: '1.5px solid #E2E8F0', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
-              <HugeiconsIcon icon={VideoReplayIcon} size={18} color="#0D9488" strokeWidth={2} />
-              See How It Works
+            <Link
+              href='/about'
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '1rem 2rem',
+                background: 'white',
+                color: '#0F172A',
+                borderRadius: '14px',
+                border: '1px solid #E2E8F0',
+                textDecoration: 'none',
+                fontWeight: 700,
+                fontSize: '1rem',
+              }}
+            >
+              Learn More
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Stats Bar */}
-      <section style={{ background: '#0F172A', padding: '2.5rem 1.5rem' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '2rem', textAlign: 'center' }}>
-          {stats.map(s => (
-            <div key={s.label}>
-              <div style={{ fontSize: '2rem', fontWeight: 800, background: 'linear-gradient(135deg, #0D9488, #6366F1)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>{s.value}</div>
-              <div style={{ color: '#94A3B8', fontSize: '0.875rem', marginTop: '0.25rem' }}>{s.label}</div>
+      <section style={{ padding: '2.5rem 1.5rem', background: '#ffffff' }}>
+        <div
+          style={{
+            maxWidth: '1120px',
+            margin: '0 auto',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gap: '1rem',
+            textAlign: 'center',
+          }}
+        >
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              style={{
+                padding: '1.5rem',
+                borderRadius: '24px',
+                background: 'linear-gradient(180deg, rgba(13,148,136,0.08), rgba(255,255,255,0.95))',
+                border: '1px solid rgba(13,148,136,0.14)',
+                boxShadow: '0 16px 35px rgba(15,23,42,0.06)',
+              }}
+            >
+              <div style={{ fontSize: '1.9rem', fontWeight: 800, color: '#0F172A', marginBottom: '0.35rem' }}>{stat.value}</div>
+              <div style={{ fontSize: '0.95rem', color: '#64748B' }}>{stat.label}</div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Features */}
       <section style={{ padding: '5rem 1.5rem', background: '#F8FAFC' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+        <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-            <h2 style={{ fontSize: '2rem', fontWeight: 800, color: '#0F172A', marginBottom: '1rem' }}>Everything You Need for Better Health</h2>
-            <p style={{ color: '#64748B', fontSize: '1.05rem', maxWidth: '550px', margin: '0 auto', lineHeight: 1.7 }}>Four powerful pillars designed to give you complete control over your healthcare journey.</p>
+            <p style={{ color: '#0D9488', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', marginBottom: '1rem' }}>
+              Care that feels premium
+            </p>
+            <h2 style={{ fontSize: '2.4rem', fontWeight: 800, color: '#0F172A', marginBottom: '1rem' }}>
+              A complete experience for patients and doctors.
+            </h2>
+            <p style={{ color: '#64748B', fontSize: '1.02rem', maxWidth: '640px', margin: '0 auto', lineHeight: 1.9 }}>
+              Premium healthcare features for booking consultations, managing prescriptions, and staying on top of your wellness routine.
+            </p>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem' }}>
-            {features.map(f => (
-              <div key={f.title} style={{ background: 'white', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '1.75rem', transition: 'transform 0.2s, box-shadow 0.2s', cursor: 'default' }}
-                onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.transform = 'translateY(-4px)'; (e.currentTarget as HTMLDivElement).style.boxShadow = '0 12px 32px rgba(0,0,0,0.1)'; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.transform = 'none'; (e.currentTarget as HTMLDivElement).style.boxShadow = 'none'; }}>
-                <div style={{ width: '48px', height: '48px', background: f.bg, borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
-                  <HugeiconsIcon icon={f.icon} size={24} color={f.color} strokeWidth={1.8} />
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(245px, 1fr))', gap: '1.5rem' }}>
+            {features.map((feature) => (
+              <div
+                key={feature.title}
+                style={{
+                  background: 'white',
+                  borderRadius: '26px',
+                  padding: '2rem',
+                  border: '1px solid #E2E8F0',
+                  boxShadow: '0 20px 50px rgba(15,23,42,0.06)',
+                  minHeight: '260px',
+                  transition: 'transform 0.25s ease, box-shadow 0.25s ease',
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLDivElement).style.transform = 'translateY(-6px)';
+                  (e.currentTarget as HTMLDivElement).style.boxShadow = '0 26px 60px rgba(15,23,42,0.12)';
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLDivElement).style.transform = 'none';
+                  (e.currentTarget as HTMLDivElement).style.boxShadow = '0 20px 50px rgba(15,23,42,0.06)';
+                }}
+              >
+                <div
+                  style={{
+                    width: '56px',
+                    height: '56px',
+                    borderRadius: '18px',
+                    background: feature.bg,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    marginBottom: '1.5rem',
+                  }}
+                >
+                  <HugeiconsIcon icon={feature.icon} size={24} color={feature.color} strokeWidth={1.9} />
                 </div>
-                <h3 style={{ fontWeight: 700, fontSize: '1rem', color: '#0F172A', marginBottom: '0.5rem' }}>{f.title}</h3>
-                <p style={{ color: '#64748B', fontSize: '0.875rem', lineHeight: 1.6 }}>{f.desc}</p>
+                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0F172A', marginBottom: '0.85rem' }}>{feature.title}</h3>
+                <p style={{ color: '#475569', lineHeight: 1.8, fontSize: '0.95rem' }}>{feature.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Pricing */}
-      <section style={{ padding: '5rem 1.5rem', background: 'white' }}>
-        <div style={{ maxWidth: '1050px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-            <h2 style={{ fontSize: '2rem', fontWeight: 800, color: '#0F172A', marginBottom: '1rem' }}>Simple, Transparent Pricing</h2>
-            <p style={{ color: '#64748B', fontSize: '1.05rem' }}>Start free. Upgrade when you need more.</p>
+      <section style={{ padding: '5rem 1.5rem', background: '#ffffff' }}>
+        <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+            <p style={{ color: '#0D9488', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', marginBottom: '1rem' }}>
+              Plans designed for health journeys
+            </p>
+            <h2 style={{ fontSize: '2.4rem', fontWeight: 800, color: '#0F172A', marginBottom: '1rem' }}>
+              Simple pricing for individuals, families, and clinics.
+            </h2>
+            <p style={{ color: '#64748B', fontSize: '1.02rem', maxWidth: '640px', margin: '0 auto', lineHeight: 1.9 }}>
+              Choose the plan that fits your care needs and unlock more powerful tools as you grow.
+            </p>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
-            {plans.map(p => (
-              <div key={p.name} style={{ border: p.highlighted ? `2px solid ${p.color}` : '1.5px solid #E2E8F0', borderRadius: '20px', padding: '2rem', position: 'relative', background: p.highlighted ? 'linear-gradient(135deg, #F0FDFA, #EEF2FF)' : 'white', boxShadow: p.highlighted ? '0 16px 40px rgba(13,148,136,0.15)' : 'none' }}>
-                {p.highlighted && <div style={{ position: 'absolute', top: '-12px', left: '50%', transform: 'translateX(-50%)', background: 'linear-gradient(135deg, #0D9488, #6366F1)', color: 'white', padding: '0.2rem 1rem', borderRadius: '99px', fontSize: '0.75rem', fontWeight: 700 }}>MOST POPULAR</div>}
-                <div style={{ fontWeight: 700, fontSize: '1.1rem', color: p.color, marginBottom: '0.5rem' }}>{p.name}</div>
-                <div style={{ fontSize: '2.25rem', fontWeight: 800, color: '#0F172A' }}>{p.price}<span style={{ fontSize: '0.9rem', color: '#94A3B8', fontWeight: 400 }}>/{p.period}</span></div>
-                <div style={{ margin: '1.5rem 0', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                  {p.features.map(f => (
-                    <div key={f} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <HugeiconsIcon icon={CheckmarkCircle01Icon} size={16} color={p.color} strokeWidth={2} />
-                      <span style={{ fontSize: '0.875rem', color: '#475569' }}>{f}</span>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem' }}>
+            {plans.map((plan) => (
+              <div
+                key={plan.name}
+                style={{
+                  position: 'relative',
+                  borderRadius: '26px',
+                  padding: '2rem',
+                  background: plan.highlighted ? 'linear-gradient(180deg, #F0FDFA, #EEF2FF)' : 'white',
+                  border: plan.highlighted ? '1px solid rgba(13,148,136,0.16)' : '1px solid #E2E8F0',
+                  boxShadow: plan.highlighted ? '0 24px 70px rgba(13,148,136,0.12)' : '0 16px 40px rgba(15,23,42,0.06)',
+                }}
+              >
+                {plan.highlighted && (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: '1rem',
+                      right: '1rem',
+                      background: 'linear-gradient(135deg, #0D9488, #6366F1)',
+                      color: 'white',
+                      padding: '0.4rem 0.95rem',
+                      borderRadius: '999px',
+                      fontSize: '0.75rem',
+                      fontWeight: 700,
+                      letterSpacing: '0.05em',
+                    }}
+                  >
+                    Most Popular
+                  </div>
+                )}
+                <div style={{ marginBottom: '1rem' }}>
+                  <div style={{ fontSize: '1rem', fontWeight: 700, color: plan.color, marginBottom: '0.6rem' }}>{plan.name}</div>
+                  <div style={{ fontSize: '2.5rem', fontWeight: 800, color: '#0F172A', lineHeight: 1 }}>{plan.price}</div>
+                  <div style={{ fontSize: '0.95rem', color: '#64748B' }}>/ {plan.period}</div>
+                </div>
+                <div style={{ display: 'grid', gap: '0.9rem', marginBottom: '1.75rem' }}>
+                  {plan.features.map((feature) => (
+                    <div key={feature} style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
+                      <HugeiconsIcon icon={CheckmarkCircle01Icon} size={16} color={plan.color} strokeWidth={2} />
+                      <span style={{ color: '#475569', fontSize: '0.95rem', lineHeight: 1.6 }}>{feature}</span>
                     </div>
                   ))}
                 </div>
-                <Link href="/auth/signin" style={{ display: 'block', textAlign: 'center', padding: '0.75rem', background: p.highlighted ? `linear-gradient(135deg, #0D9488, #6366F1)` : 'transparent', color: p.highlighted ? 'white' : p.color, border: p.highlighted ? 'none' : `1.5px solid ${p.color}`, borderRadius: '10px', textDecoration: 'none', fontWeight: 700, fontSize: '0.9rem' }}>{p.cta}</Link>
+                <Link
+                  href='/auth/signin'
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    width: '100%',
+                    padding: '1rem',
+                    background: plan.highlighted ? 'linear-gradient(135deg, #0D9488, #6366F1)' : 'transparent',
+                    color: plan.highlighted ? 'white' : plan.color,
+                    border: plan.highlighted ? 'none' : `1.5px solid ${plan.color}`,
+                    borderRadius: '16px',
+                    fontWeight: 700,
+                    textDecoration: 'none',
+                  }}
+                >
+                  {plan.cta}
+                </Link>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Banner */}
-      <section style={{ padding: '4rem 1.5rem', background: 'linear-gradient(135deg, #0D9488, #6366F1)', textAlign: 'center' }}>
-        <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'white', marginBottom: '1rem' }}>Start Your Health Journey Today</h2>
-        <p style={{ color: 'rgba(255,255,255,0.85)', marginBottom: '2rem', fontSize: '1rem' }}>Join thousands of Indians taking control of their health with Nirogitanman.</p>
-        <Link href="/auth/signin" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.85rem 2.5rem', background: 'white', color: '#0D9488', borderRadius: '12px', textDecoration: 'none', fontWeight: 700, fontSize: '1rem' }}>
-          Get Started Free <HugeiconsIcon icon={ArrowRight01Icon} size={18} color="#0D9488" strokeWidth={2.5} />
-        </Link>
+      <section
+        style={{
+          padding: '4rem 1.5rem',
+          background: 'linear-gradient(135deg, #0D9488, #6366F1)',
+          color: 'white',
+        }}
+      >
+        <div
+          style={{
+            maxWidth: '1120px',
+            margin: '0 auto',
+            display: 'grid',
+            gridTemplateColumns: '1fr auto',
+            gap: '1.5rem',
+            alignItems: 'center',
+          }}
+        >
+          <div>
+            <h2 style={{ fontSize: '2rem', fontWeight: 800, marginBottom: '0.8rem' }}>
+              Start your personal health journey today.
+            </h2>
+            <p style={{ color: 'rgba(255,255,255,0.9)', fontSize: '1rem', lineHeight: 1.75 }}>
+              Join thousands of patients and doctors using Nirogitanman for seamless care, better insights, and smarter health decisions.
+            </p>
+          </div>
+          <Link
+            href='/auth/signin'
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '1rem 2rem',
+              background: 'white',
+              color: '#0D9488',
+              borderRadius: '14px',
+              fontWeight: 700,
+              textDecoration: 'none',
+              boxShadow: '0 24px 60px rgba(0,0,0,0.15)',
+            }}
+          >
+            Get Started
+          </Link>
+        </div>
       </section>
     </div>
   );

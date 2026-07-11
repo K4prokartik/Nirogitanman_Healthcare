@@ -4,7 +4,9 @@ import { usePathname } from 'next/navigation';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   HeartPulseIcon, DashboardSquare01Icon, Calendar03Icon, MedicineBottle01Icon,
-  AiBrain01Icon, SmartPhone01Icon, Settings02Icon, Logout01Icon, UserIcon
+  AiBrain01Icon, SmartPhone01Icon, Settings02Icon, Logout01Icon, UserIcon,
+  Folder01Icon, Activity01Icon, Notification01Icon, Message01Icon, Search01Icon,
+  UserMultiple02Icon, Shield01Icon
 } from '@hugeicons/core-free-icons';
 import { signOut } from 'next-auth/react';
 
@@ -14,13 +16,23 @@ export default function Sidebar({ role }: { role: string }) {
   const nav = [
     { name: 'Dashboard', href: '/dashboard', icon: DashboardSquare01Icon },
     { name: 'Consultations', href: '/consultations', icon: Calendar03Icon },
+    { name: 'Find Doctors', href: '/doctors', icon: Search01Icon },
     { name: 'Medicines', href: '/medicines', icon: MedicineBottle01Icon },
+    { name: 'Health Records', href: '/health-records', icon: Folder01Icon },
+    { name: 'Vitals', href: '/vitals', icon: Activity01Icon },
+    { name: 'Family', href: '/family', icon: UserMultiple02Icon },
+    { name: 'Notifications', href: '/notifications', icon: Notification01Icon },
+    { name: 'Chat', href: '/chat', icon: Message01Icon },
     { name: 'AI Diet Planner', href: '/ai/diet-planner', icon: AiBrain01Icon },
     { name: 'Health Bot', href: '/ai/health-bot', icon: SmartPhone01Icon },
   ];
 
   if (role === 'doctor') {
     nav.splice(1, 0, { name: 'Doctor Panel', href: '/doctor', icon: UserIcon });
+  }
+
+  if (role === 'admin') {
+    nav.splice(1, 0, { name: 'Admin Panel', href: '/admin', icon: Shield01Icon });
   }
 
   return (

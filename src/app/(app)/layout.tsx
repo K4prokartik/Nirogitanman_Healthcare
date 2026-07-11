@@ -1,19 +1,15 @@
-import { auth } from '@/lib/auth';
-import { redirect } from 'next/navigation';
 import Sidebar from '@/components/layout/Sidebar';
 import TopBar from '@/components/layout/TopBar';
+import { requirePageUser } from '@/lib/server';
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  const session = await auth();
-  if (!session?.user) redirect('/auth/signin');
-
-  const role = session.user.role ?? 'free_user';
+  const user = await requirePageUser();
 
   return (
     <div style={{ display: 'flex', minHeight: '100vh', background: '#F8FAFC', fontFamily: 'Inter, sans-serif' }}>
-      <Sidebar role={role} />
+      <Sidebar role={user.role} />
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-        <TopBar user={session.user} />
+        <TopBar user={{ name: user.name, role: user.role }} />
         <main style={{ flex: 1, padding: '2rem', overflowY: 'auto' }}>
           {children}
         </main>
